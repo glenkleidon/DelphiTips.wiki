@@ -1,6 +1,9 @@
 
-## Mini Test Framework (MiniTestFrameWork.pas)
-A fully functional DUnitX like Test framework.  It is simple to use and only requires the single pas file in a console application.
+![](https://github.com/glenkleidon/DelphiTips/raw/master/projectTemplates/MiniTest/MiniTest.ico?format=raw)
+## Mini Test Framework [MiniTestFrameWork.pas](https://github.com/glenkleidon/DelphiTips/raw/master/MiniTestFramework.pas)
+
+A fully functional DUnitX like Test framework.  It is simple to use and only requires the single pas file in a console application. 
+
 ### Using Mini Test Framework
 The following functions are supported:
   + ```Procedure Title(AText: string);```
