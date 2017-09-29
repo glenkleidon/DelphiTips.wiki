@@ -20,7 +20,7 @@ isNew=True
 Status=mrsBusy
 ```
 ### Supported Types
-Currently only the Data types Integer, String, Boolean and any Enumerated type are supported. _NESTED Records_ is not supported at this time. 
+Currently only the Data types Integer, String, Boolean and Enumerated type are supported. _NESTED Records_ are not supported at this time.  The fact that Records are automatically managed is kind of a double edged sword - it is difficult to create nested record within a function, because the record will be cleaned up as the function ends - ie they will not persist.   
 
 ### Support for Arrays
 Yes, arrays are supported.  The Above example as an array would be output as:
