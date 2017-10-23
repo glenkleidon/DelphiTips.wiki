@@ -2,11 +2,16 @@
 ![](https://github.com/glenkleidon/DelphiTips/blob/master/projectTemplates/MiniTest/MiniTest.ico?raw=true)
 ## DUnitm - Mini Test Framework [MiniTestFrameWork.pas](https://raw.githubusercontent.com/glenkleidon/DelphiTips/master/MiniTestFramework.pas)
 
-A fully functional DUnit Test framework.  It is simple to use and only requires the single pas file in a console application. 
+A fully functional DUnit style Test framework.  It is simple to use and only requires the single pas file in a console application.  For a fuller experience, a project template is also included in the repo.
+
+The reason for creating DUnitm (the 'm' stands for 'minimal') is that it can be included in any project without installing anything in the Delphi IDE and will work from the command line with (pretty much) any version of Delphi.  
+
+It is ideal for including in a project bundle or component set and is inspired by the "package" based approach to components used in NodeJs.  A NodeJs Package typically includes source, a ready to use utility and a set of test cases to confirm its functionality before using.  
 
 ### Using Mini Test Framework
 The following functions are supported:
- + ```Procedure Title(AText: string);``` 
+```Procedure Title(AText: string);``` 
+Specifies a Title for the RUN
  + ```Procedure AddTestSet(ATestClass: string; AProcedure : TTestCaseProcedure; ASkipped:boolean=False; AExpectedException: string = '');``` 
  + ```Procedure PrepareSet(AProcedure: TTestCaseProcedure);``` 
  + ```Procedure FinaliseSet(AProcedure: TTestCaseProcedure);``` 
