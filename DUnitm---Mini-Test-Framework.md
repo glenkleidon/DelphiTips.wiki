@@ -114,6 +114,7 @@ The steps are:
 6. Display the Summary by calling *_TestSummary_*
 
 The output will be something like this:
+
 ![Example Output of MiniTest](https://2.bp.blogspot.com/-IUHz-WmzpGo/Wd3_BR_xSHI/AAAAAAAACTM/faWUuduPoWkmwazV4-fv8EBY2WrDZKmdQCLcBGAs/s320/MiniTestFramework.png) 
 
 ## DUnitm Interface
@@ -142,8 +143,4 @@ Specifies a Title for the RUN
  + ```Procedure Print(AText: String; AColour: smallint = FOREGROUND_DEFAULT);``` 
  + ```Procedure PrintLn(AText: String; AColour: smallint = FOREGROUND_DEFAULT);``` 
 
-### Classes and Cases, Sets and Runs
-A "Test Case" is a check to confirm the outcome of a function, procedure call or condition.  A Case can have multiple tests cases (where more than 1 test is checked for a given case).  A "Set" (a suite in XUnit) can have 1 to _n_ Cases.  The results of a particular execution of your test cases is called a "Run".  You can prepare a run (set up fixtures) and finalise them (tear down fixture).
-
-![Example Output of MiniTest](https://2.bp.blogspot.com/-IUHz-WmzpGo/Wd3_BR_xSHI/AAAAAAAACTM/faWUuduPoWkmwazV4-fv8EBY2WrDZKmdQCLcBGAs/s320/MiniTestFramework.png)
 
