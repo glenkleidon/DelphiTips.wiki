@@ -72,13 +72,13 @@ The steps are:
 3. Display the Summary by calling *_TestSummary_*
 
 ### Standard Test Runs 
-The recommended approach is to create a console. Add MiniTestFramework.pas to the uses and a Test Unit to contain your test cases. The Name of the test unit should reflect the name of the unit you are trying to test. Eg when testing _"MyUnit.pas"_ your test case unit should be called something like _"Test_MyUnit.pas"_
+The recommended approach is to create a console app, add MiniTestFramework.pas and a Test Unit to contain your test cases to the uses clause.  The Name of the test unit should reflect the name of the unit you are trying to test. Eg when testing _"MyUnit.pas"_ your test case unit should be called something like _"Test_MyUnit.pas"_
 Here is an example using standard test runs.  
 
 ```
 program UnitTestLabelledEnum;
 {
-  Example of A simple DUnitm Test run
+  Example of Standard DUnitm Test runs
 }
 
 {$APPTYPE CONSOLE}
@@ -86,7 +86,7 @@ program UnitTestLabelledEnum;
 uses
   SysUtils,
   MiniTestFramework in '..\MiniTestFramework.pas',
-  Test_DelphiEnum in '..\..\Test_DelphiEnum.pas';  // My Test unit
+  Test_RecordUtils in '..\..\Test_RecordUtils.pas';  // My Test unit
 
 begin
  
@@ -99,7 +99,7 @@ begin
   TestSummary;
   
   // add more test runs if desired
-  Title('Test Cases For Some other Model');
+  Title('Test Cases For Specific Record Utils functions');
   PrepareSet(Setup);
   ...
   ```
