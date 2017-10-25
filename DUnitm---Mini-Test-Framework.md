@@ -76,7 +76,7 @@ The recommended approach is to create a console app, add MiniTestFramework.pas a
 Here is an example using standard test runs.  
 
 ```
-program UnitTestLabelledEnum;
+program UnitTestRecordUtils;
 {
   Example of Standard DUnitm Test runs
 }
