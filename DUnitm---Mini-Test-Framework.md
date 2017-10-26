@@ -180,7 +180,7 @@ begin
   end;
 end.
 ```
-![Example Output](https://1drv.ms/i/s!Av_zcmBmMI2Ajmpi8BnRycgyAiz6)
+![Example Output](https://1drv.ms/i/s!Av_zcmBmMI2AjmvASAElr4W7eBpv)
 
 ## DUnitm Interface
 The following functions are supported:
