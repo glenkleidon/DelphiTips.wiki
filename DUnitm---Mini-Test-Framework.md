@@ -2,18 +2,22 @@
 ![](https://github.com/glenkleidon/DelphiTips/blob/master/projectTemplates/MiniTest/MiniTest.ico?raw=true)
 ## DUnitm - Mini Test Framework [MiniTestFrameWork.pas](https://raw.githubusercontent.com/glenkleidon/DelphiTips/master/MiniTestFramework.pas)
 
-A simple, fully functional XUnit style Test framework allowing any Unit testing to be added to any console application.
-DUnitm consists of only a single PAS.
-
-A project template is included in the repo to include in Delphi's New Projects.
+A simple, fully functional XUnit style Test framework allowing Unit testing to be added to any console application.
+DUnitm consists of only a single PAS.  A project template is included in the repo to include in Delphi's New Projects.
 
 The reason for creating DUnitm (the 'm' stands for 'minimal') is that it can be included in any project without installing anything in the Delphi IDE and will work from the command line with (pretty much) any version of Delphi.  
 
-DUnitm was created primarily to fulfil the role of the Test framework for bundled packages. It is ideal for including in a project bundle or component set.
+The output will be something like this:
 
-The modern approach to delivery of developer components is to use _packages_.  A project will have a _package file_ which defines what specific versions of components are required for the project to compile. There is usually a way to request those packages when the project is first loaded and to update when ever it the package file changes.  In the NodeJs world packages are typically managed by "npm" or "yarn", in the .Net world this is done using "Nuget".  [Project Bundling](https://github.com/glenkleidon/bundles) is an approach I am working towards for Delphi.  NOTE that the "GetIt" Package management tool included with the newest versions of Delphi does NOT meet this criteria - it is an online store for Components.  So this is a great tool, but it does not provide the same functionality as npm, Yarn or NuGet.
+![Example Output of MiniTest](https://2.bp.blogspot.com/-IUHz-WmzpGo/Wd3_BR_xSHI/AAAAAAAACTM/faWUuduPoWkmwazV4-fv8EBY2WrDZKmdQCLcBGAs/s320/MiniTestFramework.png) 
 
-In all these cases, a package consists of the code source, perhaps ready to use binaries, any other packages that the component set requires (package dependencies), and importantly a set of test cases to confirm that the components are working correctly in your environment after you install them.  That is where DUnitm fits in - it provides the Test framework for bundled packages.
+Each Test Case is marked as Successful (green), Failed (red), Skipped (purple) or as Exceptions (cyan) and a summary of the output is shown at the end.![DUnitM Screen Shot](https://1drv.ms/i/s!Av_zcmBmMI2Ajmm51JsNuYFOh_X-)
+
+DUnitm fulfils the role of the Test framework for bundled packages. It is ideal for including in a project bundle or component set.
+
+The modern approach to delivery of developer components is to use _packages_.  This is a more general term than a delphi component package (.DPK) however.  In this context a project will have a _package file_ which defines what specific versions of components are required for the project to compile. There is usually a way to request those packages when the project is first loaded and to update when ever it the package file changes.  In the NodeJs world packages are typically managed by "npm" or "yarn" and in the .Net world this is done using "Nuget".  [Project Bundling](https://github.com/glenkleidon/bundles) is an packaging approach I am working towards for Delphi.  NOTE that the "GetIt" Package management tool included with the newest versions of Delphi does NOT meet this criteria - it is an online store for Components.  While this is a great tool, it does not provide the same functionality as npm, Yarn or NuGet.
+
+In all these cases, a package consists of the code source, perhaps ready to use binaries, any other packages that the component set requires (package dependencies), and importantly a set of test cases to confirm that the components are working correctly in your environment after you install them.  That is where DUnitm fits in - it provides a Test framework that can be easily bundled in packages.
 
 ### Classes and Cases, Sets and Runs
 A **"Test Case"** is an _Assertion_ that you make about the outcome of a function, procedure call or condition (eg IsTrue, IsFalse or IsEqual).  A **"Case"** is Procedure that can have multiple tests cases (where more than 1 test is checked for a given case).  A **"Set"** (a suite in XUnit) is set of Procedures consisting of 1 to _n_ Cases.  The results of a particular execution of your test cases is called a **"Run"**.  You can prepare a run (set up fixtures), execute the run  and then finalise them (tear down fixture).
@@ -113,9 +117,70 @@ The steps are:
 5. Execute the Test Run by calling *_RunTestSets_*
 6. Display the Summary by calling *_TestSummary_*
 
-The output will be something like this:
+### Test Cases
+Test cases typically follow the standard pattern of Describe, Arrange, Act, Assert.  Look at the procedure in the example below  
 
-![Example Output of MiniTest](https://2.bp.blogspot.com/-IUHz-WmzpGo/Wd3_BR_xSHI/AAAAAAAACTM/faWUuduPoWkmwazV4-fv8EBY2WrDZKmdQCLcBGAs/s320/MiniTestFramework.png) 
+**Example 1**
+```
+program DUnitMExample1;
+
+{$APPTYPE CONSOLE}
+
+uses
+  SysUtils,
+  MiniTestFramework in '..\MiniTestFramework.pas';
+
+  function SomeFunctionThatReturns1: integer;
+  begin
+    result := 1;
+  end;
+```
+Here is the Test Case..
+```
+  Procedure Example_Test_Set_Shows_Expected_Result;
+  var Expected, Result : integer;
+  begin
+   // Set up a new Case and reset case level counters. (Not needed for a Standard run)
+   NewTestSet('Example Test Set');
+
+   // Describe
+   NewTestCase('Checking Good Outcomes');
+   // Arrange
+   Expected :=1;
+   // Act
+   Result := SomeFunctionThatReturns1;
+   // Assertions
+   CheckisTrue(Expected=Result,'Using Is True');
+   CheckisFalse(Result=1000,'Using IsFalse');
+   CheckisEqual(Expected,Result,'Using IsEqual',SKIPPED); // dont fail on this test
+
+   NewTestCase('Checking Failed Outcomes');
+   Expected :=2;
+   // Act
+   Result := SomeFunctionThatReturns1;
+   // Assertions
+   CheckisTrue(Expected=Result,'Using IsTrue should fail');
+   CheckisFalse(Result=1000,'Using IsFalse should pass');
+   CheckisEqual(Expected,Result,'Using IsEqual should fail'); // dont fail on this test
+  end;
+```
+And the main program 
+```
+begin
+  try
+   Title('Test cases for TLabelledEnum');
+
+   Example_Test_Set_Shows_Expected_Result;
+
+   TestSummary;
+
+  except
+    on E: Exception do
+      Writeln(E.ClassName, ': ', E.Message);
+  end;
+end.
+```
+![Example Output](https://1drv.ms/i/s!Av_zcmBmMI2Ajmpi8BnRycgyAiz6)
 
 ## DUnitm Interface
 The following functions are supported:
