@@ -152,10 +152,10 @@ Here is the Test Case..
   var Expected, Result : integer;
   begin
    // Set up a new Case and reset case level counters. (Not needed for a Standard run)
-   NewTestSet('Example Test Set');
+   NewCase('Example Test Set');
 
    // Describe
-   NewTestCase('Checking Good Outcomes');
+   NewTest('Checking Good Outcomes');
    // Arrange
    Expected :=1;
    // Act
@@ -165,7 +165,7 @@ Here is the Test Case..
    CheckisFalse(Result=1000,'Using IsFalse');
    CheckisEqual(Expected,Result,'Using IsEqual',SKIPPED); // dont fail on this test
 
-   NewTestCase('Checking Failed Outcomes');
+   NewTest('Checking Failed Outcomes');
    Expected :=2;
    // Act
    Result := SomeFunctionThatReturns1;
