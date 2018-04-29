@@ -2,7 +2,7 @@
 ![](https://github.com/glenkleidon/DelphiTips/blob/master/projectTemplates/MiniTest/MiniTest.ico?raw=true)
 ## DUnitm - Mini Test Framework [MiniTestFrameWork.pas](https://raw.githubusercontent.com/glenkleidon/DelphiTips/master/MiniTestFramework.pas)
 
-How To videos on YouTube : [Using DUnitm - You Tube](https://youtu.be/wey833LTmnw)
+How To videos on YouTube : [Using DUnitm - You Tube](https://www.youtube.com/playlist?list=PL42y13vA83auEzqLTzmkwnQuC6pyOxlQE)
 
 A simple, fully functional XUnit style Test framework allowing Unit testing to be added to any console application.
 DUnitm consists of only a single PAS.  A project template is included in the repo to add into Delphi's _New Projects_.
