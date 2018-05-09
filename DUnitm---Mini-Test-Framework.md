@@ -13,7 +13,7 @@ The output will be something like this:
 
 ![Example Output of MiniTest](https://2.bp.blogspot.com/-IUHz-WmzpGo/Wd3_BR_xSHI/AAAAAAAACTM/faWUuduPoWkmwazV4-fv8EBY2WrDZKmdQCLcBGAs/s320/MiniTestFramework.png) 
 
-Each Test is marked as Successful (green), Failed (red), Skipped (purple) or as Exceptions (cyan) and a summary of the output is shown at the end of each case and when all cases have been run.![DUnitM Screen Shot](https://www.galkam.com.au/images/opensource/DelphiTips/DUnitExample1ConsoleOutput.PNG)
+Each Test is marked as Successful (green), Failed (red), Skipped (purple) or as Exceptions (cyan) and a summary of the output is shown at the end of each case and when all cases have been run.!
 
 ### Classes and Cases, Sets and Runs
 A **"Test"** is one or more _Assertions_ that you make about the outcome of a function, procedure call or condition (eg IsTrue, IsFalse or IsEqual).  A **"Test Case"** is Procedure that contains one or more tests for related conditions in the unit being tested.  A **"Set"** (a suite in XUnit) is set of Procedures consisting of 1 to _n_ Cases.  The results of a particular execution of your test cases is called a **"Run"**.  You can prepare a run (set up fixtures), and finalise them (tear down fixture) after the tests have been run.
@@ -28,7 +28,7 @@ The modern approach to delivery of developer components is to use _packages_.  T
 In all these cases, a package consists of the code source, and/or ready to use binaries, other packages that the component set requires (package dependencies), and importantly a set of test cases to confirm that the components are working correctly in your environment after you install them.  That is where DUnitm fits in - it provides a Test framework that can be easily bundled in packages.
 
 ### Thread Safety.
-DUnitm uses static functions and does not create any objects itself and is therefore leak proof.  However as at version 1 of Delphi tips, DUnitm is absolutely **_NOT_ thread safe** due to its use of global counters.  In very large projects there is likely to be great benefit in terms of performance if it were possible to execute all of the required test runs in parallel.  This may add a great time advantage in Integrated Delivery systems.  In fact that is can be easily achieved using records in modern delphi, however if versions of delphi prior to 2010 there is no support of record helpers or record methods making the solution far less elegant. Never-the-less thread safety is on the DUnitm roadmap.
+DUnitm uses static functions and does not create any objects itself and is therefore leak proof.  However as at version 1 of Delphi tips, DUnitm is absolutely **_NOT_ thread safe** due to its use of global counters.  In very large projects there is likely to be great benefit in terms of performance if it were possible to execute all of the required test runs in parallel.  This may add a great time advantage in Integrated Delivery systems.  In fact that can be easily achieved using records in modern delphi, however versions of delphi prior to 2010 have no support of record helpers or record methods making the solution far less elegant. Never-the-less thread safety is on the DUnitm roadmap.
 
 
 ## Example Code 
@@ -193,8 +193,7 @@ begin
   end;
 end.
 ```
-
-![Example Output](https://1drv.ms/i/s!Av_zcmBmMI2AjmvASAElr4W7eBpv)
+![DUnitM Screen Shot](https://www.galkam.com.au/images/opensource/DelphiTips/DUnitExample1ConsoleOutput.PNG)
 
 ## DUnitm Interface Specification
 The following functions are supported:
