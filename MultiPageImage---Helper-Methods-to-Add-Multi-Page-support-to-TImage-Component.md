@@ -1,11 +1,13 @@
 ## MulitpageImage
-This unit, [MultiPageImage.pas](https://github.com/glenkleidon/DelphiTips/wiki/MultiPageImage---Helper-Methods-to-Add-Multi-Page-support-to-TImage-Component), supports multipage TIF in the standard VCL TImage component. You simply add the unit to the Form in the same way you would for JPEG, GIF and PNG support by adding the VCL Imaging units Jpeg, GIFImg and PNGImage.  The Unit has helper methods for TImage and TPicture which provides TIF multi page support including:
+This unit, [MultiPageImage.pas](https://github.com/glenkleidon/DelphiTips/wiki/MultiPageImage---Helper-Methods-to-Add-Multi-Page-support-to-TImage-Component), supports multipage TIF in the standard VCL TImage component. You simply add the unit to the Form in the same way you would for JPEG (Jpeg), GIF (GIFImg) and PNG (PngImage) support.
+
+The Unit has helper methods for TImage and TPicture that provides TIF multi page support including:
   + PageCount (read only)
   + PageNumber (read or set)
   + LoadFromFile(Filename, PageNo)
   + LoadFromStream(Stream, PageNo)
 
-Only VCL is supported so Cross platform support is not available.
+Only VCL is supported (Cross platform support is not available).
 
 WARNING! SaveToFile still only has single file support as of September 2018.  
 
@@ -18,12 +20,13 @@ Once you have added the unit to your form unit, use it like this!
 ![Demo Of Multipage](https://github.com/glenkleidon/DelphiTips/blob/master/demo/PageNumberSupportInTImage.png?raw=true)
 
 
-## Example
+## Using MultiPageImage
 
 To support multipage tifs in your program, simply:
 1. Add a TImage to the form
 2. Add MultiPageImage to the implementation `uses` clause.
 
+### Example
 ```
 unit Unit1;
 
@@ -61,9 +64,17 @@ end;
 end.
 
 ```
+## Page Numbers
+To see the page you are on, OR to change pages, use the TImage `PageNumber` property.  To see the number of pages available use the TImage `PageCount`.  These two properties have been added to TImage via a helper method.  In TImage and TPicture, Page numbers are 1-based.  Inside the TMPWICImage class however this images are 0-based as per the Interface specification.
 
-To see the page you are on, OR to change pages, use the TImage `PageNumber` property.  To see the number of pages available use the TImage `PageCount`.  These two properties have been added to TImage via a helper method.   
+The nature of how TImage internally deals with the image data means that by default, the whole file will be loaded into memory.  Changing the page number on a loaded file however _does not_cause the stream or file to be re-read.
 
+Calling `LoadFromMultipageFile` on a non-multipage image like BMP or PNG _**does not cause an exception**_ because the page number is essentially ignored.  However, Requesting a non-existent page number from a multipage Tif image will raise an _**Invalid Image Exception**_.
+
+### Saving data
+Currently the SAVE function simply writes the internal data to file, so calling SaveToFile will simply duplicate the image file and ignore the currently displayed image.  
+
+### Demo
 There is an example project called **TestMultiPage** in the Delphi Tips [Demo](https://github.com/glenkleidon/DelphiTips/tree/master/demo) Folder.
 
 
