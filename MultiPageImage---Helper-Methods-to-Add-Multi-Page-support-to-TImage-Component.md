@@ -56,9 +56,9 @@ end.
 
 ```
 
-To change pages, use the page number using the `PageNumber` property which has been added to TImage by a helper method.   
+To see the page you are on, OR to change pages, use the page number using the TImage `PageNumber` property.  To see the number of pages available use the TImage `PageCount`.  These two properties have been added to TImage via a helper method.   
 
-There is an example project called **TestMultiPage** in the Delphi Tips Project
+There is an example project called **TestMultiPage** in the Delphi Tips Demo Folder.
 
 
 ### Supported Versions
