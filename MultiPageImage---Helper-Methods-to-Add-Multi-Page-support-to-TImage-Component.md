@@ -100,7 +100,7 @@ There is an example project called **TestMultiPage** in the Delphi Tips [Demo](h
 
 
 ### Supported Versions
-Graphics.WICMultipage supports all versions of Delphi back to Delphi 2010.  Delphi 2009 also works, but there are a number of minor issues and is dependent on a copy of Delphi 2010 Wincodec unit with some modification. So 2009 is not recommended.  Delphi 2007 and prior are NOT supported. 
+MultipageImage supports all versions of Delphi back to Delphi 2010.  Delphi 2009 also works, but there are a number of minor issues and is dependent on a copy of Delphi 2010 Wincodec unit with some modification. So 2009 is not recommended.  Delphi 2007 and prior are NOT supported. 
 
 This unit has has been tested on:
 
