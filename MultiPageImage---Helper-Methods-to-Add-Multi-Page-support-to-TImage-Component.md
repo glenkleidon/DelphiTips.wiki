@@ -1,5 +1,5 @@
 ## MulitpageImage
-This unit Graphic.WICMultipage supports multipage TIF in the standard delphi TImage by simply adding the unit to the project (in the same way as you add JPEG support by adding the vcl.jpeg unit).  The Unit has helper methods for TImage and TPicture which provides TIF multi page support including:
+This unit [MultiPageImage.pas](https://github.com/glenkleidon/DelphiTips/wiki/MultiPageImage---Helper-Methods-to-Add-Multi-Page-support-to-TImage-Component) supports multipage TIF in the standard delphi TImage by simply adding the unit to the project (in the same way as you add JPEG support by adding the vcl.jpeg unit).  The Unit has helper methods for TImage and TPicture which provides TIF multi page support including:
   + PageCount (read only)
   + PageNumber (read or set)
   + LoadFromFile(Filename, PageNo)
