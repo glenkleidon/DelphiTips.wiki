@@ -67,12 +67,33 @@ end.
 ## Page Numbers
 To see the page you are on, OR to change pages, use the TImage `PageNumber` property.  To see the number of pages available use the TImage `PageCount`.  These two properties have been added to TImage via a helper method.  In TImage and TPicture, Page numbers are 1-based.  Inside the TMPWICImage class however this images are 0-based as per the Interface specification.
 
-The nature of how TImage internally deals with the image data means that by default, the whole file will be loaded into memory.  Changing the page number on a loaded file however _does not_cause the stream or file to be re-read.
+The nature of how TImage internally deals with the image data means that by default, the whole file will be loaded into memory.  Changing the page number on a loaded file however _does not_ cause the stream or file to be re-read.
 
-Calling `LoadFromMultipageFile` on a non-multipage image like BMP or PNG _**does not cause an exception**_ because the page number is essentially ignored.  However, Requesting a non-existent page number from a multipage Tif image will raise an _**Invalid Image Exception**_.
+Calling `LoadFromMultipageFile` on a non-multipage image like BMP or PNG _**does not cause an exception**_ because the page number is essentially ignored and `1` is always used.  However, Requesting a non-existent page number from a multipage Tif image will raise an _**Invalid Image Exception**_.
 
 ### Saving data
-Currently the SAVE function simply writes the internal data to file, so calling SaveToFile will simply duplicate the image file and ignore the currently displayed image.  
+Currently the SAVE function simply writes the internal data to file, so calling SaveToFile will simply duplicate the image file and ignore the currently displayed image.
+
+A very simple method of saving the current page is to simply copy the canvas to another image and save the contents.  This however uses the default TIF settings which produces rather large colour images without compression.
+
+```
+procedure TForm1.SaveSinglePage;
+var
+  lSinglePage: TImage;
+begin
+  lSinglePage := TImage.Create(nil);
+  try
+    lSinglePage.Width := Image1.Picture.Width;
+    lSinglePage.Height := Image1.Picture.Height;
+    lSinglePage.Canvas.Draw(0, 0, Image1.Picture.Graphic);
+    lSinglePage.Picture.SaveToFile(ChangeFileExt(OpenPictureDialog1.Filename,
+      '.' +IntTostr(Image1.PageNumber) +
+      ExtractFileExt(OpenPictureDialog1.Filename)));
+  finally
+    freeandnil(lSinglePage);
+  end;
+end;
+```
 
 ### Demo
 There is an example project called **TestMultiPage** in the Delphi Tips [Demo](https://github.com/glenkleidon/DelphiTips/tree/master/demo) Folder.
