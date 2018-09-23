@@ -1,15 +1,21 @@
 ## MulitpageImage
-This unit [MultiPageImage.pas](https://github.com/glenkleidon/DelphiTips/wiki/MultiPageImage---Helper-Methods-to-Add-Multi-Page-support-to-TImage-Component) supports multipage TIF in the standard delphi TImage by simply adding the unit to the project (in the same way as you add JPEG support by adding the vcl.jpeg unit).  The Unit has helper methods for TImage and TPicture which provides TIF multi page support including:
+This unit, [MultiPageImage.pas](https://github.com/glenkleidon/DelphiTips/wiki/MultiPageImage---Helper-Methods-to-Add-Multi-Page-support-to-TImage-Component), supports multipage TIF in the standard VCL TImage component. You simply add the unit to the Form in the same way you would for JPEG, GIF and PNG support by adding the VCL Imaging units Jpeg, GIFImg and PNGImage.  The Unit has helper methods for TImage and TPicture which provides TIF multi page support including:
   + PageCount (read only)
   + PageNumber (read or set)
   + LoadFromFile(Filename, PageNo)
   + LoadFromStream(Stream, PageNo)
 
-WARNING! SaveToFile still only has single file support as of September 2018.
+Only VCL is supported so Cross platform support is not available.
+
+WARNING! SaveToFile still only has single file support as of September 2018.  
 
 ## Getting the Code
 
-Download the latest MultipageImage.pas from the repo or cut and paste it from here.
+Download the latest [MultipageImage.pas](https://github.com/glenkleidon/DelphiTips) from the repo or cut and paste it into a new unit called "MultiPageImage.pas" from [here](https://raw.githubusercontent.com/glenkleidon/DelphiTips/master/MultiPageImage.pas).
+
+Once you have added the unit to your form unit, use it like this!
+
+![Demo Of Multipage](https://github.com/glenkleidon/DelphiTips/blob/master/demo/PageNumberSupportInTImage.png?raw=true)
 
 
 ## Example
@@ -58,11 +64,13 @@ end.
 
 To see the page you are on, OR to change pages, use the TImage `PageNumber` property.  To see the number of pages available use the TImage `PageCount`.  These two properties have been added to TImage via a helper method.   
 
-There is an example project called **TestMultiPage** in the Delphi Tips Demo Folder.
+There is an example project called **TestMultiPage** in the Delphi Tips [Demo](https://github.com/glenkleidon/DelphiTips/tree/master/demo) Folder.
 
 
 ### Supported Versions
-Graphics.WICMultipage supports all versions of Delphi back to Delphi 2010.  Delphi 2009 also works, but there are a number of minor issues and is dependent on a copy of Delphi 2010 Wincodec unit with some modification. So 2009 is not recommended.  This unit has has been tested on:
+Graphics.WICMultipage supports all versions of Delphi back to Delphi 2010.  Delphi 2009 also works, but there are a number of minor issues and is dependent on a copy of Delphi 2010 Wincodec unit with some modification. So 2009 is not recommended.  Delphi 2007 and prior are NOT supported. 
+
+This unit has has been tested on:
 
 |Version  |Version     |Version    |Version    |Version     |       |
 |---------|-----------:|:---------:|:---------:|:----------:|:------|
