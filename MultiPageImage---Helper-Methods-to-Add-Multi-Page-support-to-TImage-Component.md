@@ -15,12 +15,12 @@ WARNING! SaveToFile still only has single file support as of September 2018.
 
 Download the latest [MultipageImage.pas](https://github.com/glenkleidon/DelphiTips) from the repo or cut and paste it into a new unit called "MultiPageImage.pas" from [here](https://raw.githubusercontent.com/glenkleidon/DelphiTips/master/MultiPageImage.pas).
 
+## Using MultiPageImage
 Once you have added the unit to your form unit, use it like this!
 
 ![Demo Of Multipage](https://github.com/glenkleidon/DelphiTips/blob/master/demo/PageNumberSupportInTImage.png?raw=true)
 
 
-## Using MultiPageImage
 
 To support multipage tifs in your program, simply:
 1. Add a TImage to the form
