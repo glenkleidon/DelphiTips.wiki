@@ -211,6 +211,64 @@ end.
 For failed test comparisons, a powerful _**Difference Viewer**_ is included.  When a test fails, it is sometimes difficult to see where to outcomes are different.  The Difference viewer allows the result of a failure to be displayed as rows or columns and by default will select the most appropriate view dependent on the text to be displayed.
 ![](https://github.com/glenkleidon/DelphiTips/blob/master/Dunitm-differences.png?raw=true)
 
+### Deferred Test Cases
+When using an asynchronous pattern such as with an internal web server, it is useful to "deferred" test cases. For example the workflow for a web request client is like this:
+  1. In your test case, create a web client.
+  2. Add a new test to ensure that the client can connect to the web server successfully.
+  3. Start a web server (within your test application) to service the client request
+  4. Create an anonymous function that is a **delegate** for the actions required by the client
+  5. Include tests in your anonymous function to ensure the client has sent the correct data.
+  6. Return a test result from the web server.
+  7. Complete the test case for the client.
+
+You can see, when actually executing, the client test in step 1 would not be executed until the server side functions in step 5 have completed.  This results in the Labels for the test cases on the server side to either override the client test which would then be displayed as server side tests or the server side tests to have the client label.
+
+Deferred test cases allow for the client test to be delayed until after the server side call is completed.
+
+```
+   ...
+   // Server side request handler
+   PrepareWebServerResponse(Procedure (ARequest: TWebrequest; AResponse: TWebResponse)
+      Begin
+        // Anonymous Function to handle client request
+        newTest('Server Side Test: Check for Correct content type');
+        checkisTrue(ARequest.Headers.contain('Content-Type: application/json'));
+        if (ARequest.body.contains('"test":"data") then 
+        begin
+          AResponse.Code = 200;
+          AResponse.Body := 'OK';   
+        end
+        else 
+        begin
+          AResponse.Code := 400;
+          AResponse.Body := 'Bad Request'; 
+        end; 
+      end);
+     // Client side call - Happy case.
+     TestClient := TWebClient.Create('http://localhost/TestFunction/);
+     TestClient.ContentType := 'application/json';
+     TestClient.Body := '{"test":"data"}'; 
+     DeferTestCase('Web client connects to web server successfully');
+     Try 
+        if TestClient.SendRequest = 200 then DeferredTestSuccess else DeferredTestFail;
+     Except
+        on e: Exception do 
+          DeferredTestException(E);
+     end; 
+     // Client Side Call - Sad Case...
+```
+The Outcome for this would be:
+
+```
+Test Set: Set 1
+ Test Web client
+  PASS-Server Side Test: Check for Correct content type
+  PASS-Web client connects to web server successfully   
+  ...
+```
+ 
+
+
 ## DUnitm Interface Specification
 The following functions are supported:
 
@@ -297,19 +355,6 @@ Assertion that Result 1 _DOES NOT EQUAL_ Result2
 Checks an exception to confirm if it was expected or not.  Note in simply runs, this method can be used in conjunction with _try except on e:exception do_ construct. 
 + _AException_: A Exception object descendant which will be tested against the expected exception for this test.
 
-### Deferred Test Cases
-When using an asynchronous pattern such as with an internal web server, it is useful to "deferred" test cases. For example the workflow for a web request client is like this:
-  1. In your test case, create a web client.
-  2. Add a new test to ensure that the client can connect to the web server successfully.
-  3. Start a web server (within your test application) to service the client request
-  4. Create an anonymous function that is a **delegate** for the actions required by the client
-  5. Include tests in your anonymous function to ensure the client has sent the correct data.
-  6. Return a test result from the web server.
-  7. Complete the test case for the client.
-
-You can see, when actually executing, the client test in step 1 would not be executed until the server side functions in step 5 have completed.  This results in the Labels for the test cases on the server side to either override the client test which would then be displayed as server side tests or the server side tests to have the client label.
-
-Deferred test cases allow for the client test to be delayed until after the server side call is completed.
 
 #### Procedure DeferTestCase(ATestName: string='')
 Initiates a deferred test case 
@@ -328,48 +373,6 @@ Completes the test case and resumes the deferred test case with a failure.
 Completes the test case and resumes the deferred test case with an exception.
 + _E : An exception object to be compared to the expected exception.
 
-```
-   ...
-   // Server side request handler
-   PrepareWebServerResponse(Procedure (ARequest: TWebrequest; AResponse: TWebResponse)
-      Begin
-        // Anonymous Function to handle client request
-        newTest('Server Side Test: Check for Correct content type');
-        checkisTrue(ARequest.Headers.contain('Content-Type: application/json'));
-        if (ARequest.body.contains('"test":"data") then 
-        begin
-          AResponse.Code = 200;
-          AResponse.Body := 'OK';   
-        end
-        else 
-        begin
-          AResponse.Code := 400;
-          AResponse.Body := 'Bad Request'; 
-        end; 
-      end);
-     // Client side call - Happy case.
-     TestClient := TWebClient.Create('http://localhost/TestFunction/);
-     TestClient.ContentType := 'application/json';
-     TestClient.Body := '{"test":"data"}'; 
-     DeferTestCase('Web client connects to web server successfully');
-     Try 
-        if TestClient.SendRequest = 200 then DeferredTestSuccess else DeferredTestFail;
-     Except
-        on e: Exception do 
-          DeferredTestException(E);
-     end; 
-     // Client Side Call - Sad Case...
-```
-The Outcome for this would be:
-
-```
-Test Set: Set 1
- Test Web client
-  PASS-Server Side Test: Check for Correct content type
-  PASS-Web client connects to web server successfully   
-  ...
-```
- 
 ### Private Methods
 
 #### Function NotImplemented(AMessage: string=''):boolean;
