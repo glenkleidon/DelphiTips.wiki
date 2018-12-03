@@ -174,7 +174,7 @@ Here is the Test Case..
    // Act
    Result := SomeFunctionThatReturns1;
    // Assertions
-   CheckisTrue(Expected=Result,'Using Is True');
+   CheckisTrue(Expected=Result,'Using IsTrue');
    CheckisFalse(Result=1000,'Using IsFalse');
    CheckisEqual(Expected,Result,'Using IsEqual',SKIPPED); // dont fail on this test
 
@@ -216,7 +216,7 @@ When using an asynchronous pattern such as with an internal web server, it is us
   1. In your test case, create a web client.
   2. Add a new test to ensure that the client can connect to the web server successfully.
   3. Start a web server (within your test application) to service the client request
-  4. Create an anonymous function that is a **delegate** for the actions required by the client
+  4. Create an anonymous function that is a **delegate** for web server to service the client request.
   5. Include tests in your anonymous function to ensure the client has sent the correct data.
   6. Return a test result from the web server.
   7. Complete the test case for the client.
