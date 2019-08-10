@@ -195,10 +195,10 @@ begin
 end;
 
 initialization
-  PrepareSet(nil);
+  PrepareSet(Prepare);
   AddTestCase('JSON to Value Pairs', JSONTOValuePairs_Works_as_Expected);
   AddTestCase('Is URL Encoding', IsURLEncoding_works_as_expected);
-  FinaliseSet(nil);
+  FinaliseSet(Finalise);
 
 ```
 
