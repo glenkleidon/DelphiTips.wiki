@@ -91,14 +91,21 @@ The steps are:
 3. Display the summary by calling **_TestSummary_**
 
 ### Standard Test Runs 
-The recommended approach for using DUnitm is to create a console app, add MiniTestFramework.pas and a Test Unit to contain your test cases to the uses clause.  This keeps the test cases clean, closely related to the functions they test and more importantly, re-usable.  The Delphi Tips repo contains a Project Template for all versions of delphi.  The template allows you to create a new Unit test framework from the _New_ Menu item in Delphi.
+The standard approach for using DUnitm is to create a console app, add MiniTestFramework.pas and a Test Unit to contain your test cases to the uses clause.  This keeps the test cases clean, closely related to the functions they test and more importantly, re-usable.  The Delphi Tips repo contains a Project Template for all versions of delphi.  The template allows you to create a new Unit test framework from the _New_ Menu item in Delphi.
 
 ![](https://github.com/glenkleidon/DelphiTips/blob/master/projectTemplates/NewUnitTest-D7.png?raw=true)
 
 The Name of the test unit should reflect the name of the unit you are trying to test. Eg when testing _"MyUnit.pas"_ your test case unit should be called something like _"Test_MyUnit.pas"_  You could also create separate units for specific parts of your test unit (say if there are multiple classes in the unit).
 
-Here is an example of a **_standard test run_**.  
+There are two formats for creating a **_standard test run_**.
+  1. A **Project Based** Test Run  - Cases are added in the Project (.dpr) file.
+  2. An **Encapsulated** Test Run  - Cases are added in the initialization section of each Test unit.
 
+Using the _**Encapsulated Test Run format is recommended**_ because it ensures units are re-usable and wont interfere with each other.  It also means that you don't have to copy the Test Procedure names around inside the unit and the DPR.  In Project based, the Test Procedure name appears 3 times in 2 files: In the Interface section, in the implementation and also in the DPR where it is called.  In the Encapsulated, each Test Procedure appears in just the implementation section and initialization of the Unit.
+
+The Project based run has the advantage that it is easy to locate a failed test case or to add a skip because all cases are defined in one place.  Encapsulated makes this more difficult because you need to know which unit the test is defined in - so take care to name your tests so that you can easily identify which unit you want. 
+
+### Project based Test Run
 ```
 program UnitTestRecordUtils;
 {
@@ -129,7 +136,71 @@ begin
   ...
 end;
 ```
-You could of course add a static function to the test unit called something like "RunTests" which makes your test case even more re-usable.
+
+### Encapsulated Test Run:
+
+The DPR always looks like this:
+```
+program TestRunnerTests;
+
+{$APPTYPE CONSOLE}
+{$R *.res}
+
+uses
+  SysUtils,
+  MiniTestFramework,
+  Test_RecordUtils in '..\..\Test_RecordUtils.pas';  // My Test unit
+
+begin
+  try
+    Title('Test Cases For Tools used for RecordUtils');
+    RunTestSets;
+    TestSummary;
+
+    if FindCmdLineSwitch('p') then
+      readln;
+  except
+    on E: Exception do
+      Writeln(E.ClassName, ': ', E.Message);
+  end;
+
+end.
+```
+And the Unit looks like this:
+```
+unit TestRecursiveFolderSearch;
+
+interface
+ Uses SysUtils, Test_RecordUtils;
+
+implementation
+ uses MiniTestFramework;
+
+procedure Prepare;
+begin
+end;
+
+procedure Finalise;
+begin
+end;
+
+procedure JSONTOValuePairs_Works_as_Expected;
+begin
+ notImplemented;
+end;
+
+Procedure IsURLEncoding_works_as_expected;
+begin
+ notImplemented;
+end;
+
+initialization
+  PrepareSet(nil);
+  AddTestCase('JSON to Value Pairs', JSONTOValuePairs_Works_as_Expected);
+  AddTestCase('Is URL Encoding', IsURLEncoding_works_as_expected);
+  FinaliseSet(nil);
+
+```
 
 The steps are:
 1. Give the Test Run a title with the **_Title_** function  
@@ -144,7 +215,7 @@ The steps are:
 ### Test Cases
 Test cases typically follow the standard pattern of Describe, Arrange, Act, Assert.  Look at the procedure we want to test in the example below  
 
-**Example 1**
+**Example 1 (Simple Run)**
 ```
 program DUnitMExample1;
 
