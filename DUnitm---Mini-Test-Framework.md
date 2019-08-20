@@ -14,6 +14,13 @@ The output will be something like this:
 
 ![Example Output of MiniTest](https://2.bp.blogspot.com/-IUHz-WmzpGo/Wd3_BR_xSHI/AAAAAAAACTM/faWUuduPoWkmwazV4-fv8EBY2WrDZKmdQCLcBGAs/s320/MiniTestFramework.png) 
 
+Note: Some developers may prefer the colour option specifically for Deuteranopia (Red-Green colour blindness) where the output looks like this:
+![]()
+
+To enable Deuteranopia support, add a conditional define to the project as shown
+![]()
+
+
 Each Test is marked as Successful (green), Failed (red), Skipped (purple) or as Exceptions (cyan) and a summary of the output is shown at the end of each case and when all cases have been run.!
 
 ### Classes and Cases, Sets and Runs
