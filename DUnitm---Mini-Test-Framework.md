@@ -19,6 +19,7 @@ Note: Some developers may prefer the colour option specifically for Deuteranopia
 ![Colour Blind Output](https://raw.githubusercontent.com/glenkleidon/DelphiTips/master/RGCB_Output.png)
 
 To enable Deuteranopia support, add a conditional define _*RG_COLOUR_BLIND*_ to the project as shown
+
 ![conditional Define](https://raw.githubusercontent.com/glenkleidon/DelphiTips/master/ConditionalDefine_RGCB.png)
 
 
@@ -39,8 +40,59 @@ In all these cases, a package consists of the code source, and/or ready to use b
 NOTE that the "GetIt" Package management tool included with the newest versions of Delphi does NOT meet this criteria. GetIt is an online store for Components. While this is a great tool, it does not provide the same functionality as npm, Yarn or NuGet because the components are installed system wide, not as part of the project.
 
 ### Thread Safety.
-DUnitm uses static functions and does not create any objects itself and is therefore leak proof.  However as at version 1 of Delphi tips, DUnitm is absolutely **_NOT_ thread safe** due to its use of global counters.  In very large projects there is likely to be great benefit in terms of performance if it were possible to execute all of the required test runs in parallel.  This may add a great time advantage in Integrated Delivery systems.  In fact that can be easily achieved using records in modern delphi, however versions of delphi prior to 2010 have no support of record helpers or record methods making the solution far less elegant. Never-the-less thread safety is on the DUnitm roadmap.
+DUnitm uses static functions and does not create any objects itself and is therefore leak proof.  However as at version 2 of Delphi tips, DUnitm is absolutely **_NOT_ thread safe** due to its use of global counters.  In very large projects there is likely to be great benefit in terms of performance if it were possible to execute all of the required test runs in parallel.  This may add a great time advantage in Integrated Delivery systems.  In fact that can be easily achieved using records in modern delphi, however versions of delphi prior to 2010 have no support of record helpers or record methods making the solution far less elegant. Never-the-less thread safety is on the DUnitm roadmap.
 
+## Running Specific tests
+In preparation for the new [DUnitm Test Runner](https://github.com/glenkleidon/DUnitmTestRunner), Versions of DUnitm after 2.0.0.4 include support for exporting Test Metadata.  The exported metadata returns unique test identifiers allowing individual test cases, sets or sections identified by title to be run at the command line. 
+
+### Export Metadata
+At the command line, any DUnitm test project with DUnitm 2.0.0.4 or later, will accept the /m switch. This will cause the test project to export metadata in tab delimited format showing the test metadata to the case level (Individual assertions are not shown).
+
+`:> testMyproject /m`
+```
+C:\Users\glen\Documents\DUnitmTestRunner\Tests\Win32\Debug>TestLexer.exe /m
+P       TestLexer                       716045043C2C1B1A1F52
+T       TestLexer       Unit Test Cases for Delphi Lexer Project     7054541A4D1C22046709
+S       TestLexer       Delphi Lexer Tests in TestDelphiLexer.pas   7C18101E58535B2F2650
+E       TestLexer       Delphi Lexer Tests in TestDelphiLexer.pas   Check Comment returns false for empty string 
+    7E0A1876736A3D32647B
+```
+#### MetaData format
+
+|Type| Test Project Name | Title or Set Name | Test Name | Unique ID           |  
+|----|-------------------|-------------------|-----------|---------------------| 
+|P   | TestLexer         |                   |           | 716045043C2C1B1A1F52 |
+|T   | TestLexer         | Unit Test Cases for Delphi Lexer Project  |  | 7054541A4D1C22046709 |
+|S   | TestLexer         | Delphi Lexer Tests in TestDelphiLexer.pas |  | 7C18101E58535B2F2650 |
+|E   | TestLexer         | Delphi Lexer Tests in TestDelphiLexer.pas | Check Comment returns false for empty string |7E0A1876736A3D32647B |
+|E   | TestLexer         | Delphi Lexer Tests in TestDelphiLexer.pas | EOL Comments Located as expected | 48322C04711743331C63 |
+|E   | TestLexer         | Delphi Lexer Tests in TestDelphiLexer.pas | Compiler Directive Located as expected | 76227A504E5A412C3306 |
+
+
+|Type| Test Project Name             | 
+|----|-------------------------------|
+|  P     | Program                   |
+|  T     | Title                     |
+|  S     | Set Name                  | 
+|  E     | Enabled Test              |
+|  D     | Disabled (Skipped) test   |
+|  C     | Disabled (Skipped) Case   |
+
+#### Running specific tests
+Individual Test Cases can be run using the corresponding IDs as command line parameters
+eg run "Check Comment returns false for empty string" (Id=7E0A1876736A3D32647B) 
+`TestLexer.exe 7E0A1876736A3D32647B`
+
+run, "EOL Comments Located as expected" and "Compiler Directive Located as expected"
+`TestLexer 48322C04711743331C63 76227A504E5A412C3306`
+
+Run all _Cases_ in _*set*_ "Delphi Lexer Tests in TestDelphiLexer.pas" (id=7C18101E58535B2F2650)
+`TestLexer.exe 7C18101E58535B2F2650`
+
+With project with _*multiple Sets*_, under the same _title_ you can also use the title Identifier
+Run all cases under the title "Unit Test Cases for Delphi Lexer Project" (id=7054541A4D1C22046709)
+`TestLexer.exe 7054541A4D1C22046709`
+ 
 
 ## Example Code 
 
