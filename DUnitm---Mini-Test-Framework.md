@@ -531,7 +531,7 @@ Called by the Test Run to Roll the counters over to the next test Set
 + _ASetName_: The name of the current Set
 
 
-####Procedure NextTestCase(ACaseName: string; ASkipped: boolean=false);
+#### Procedure NextTestCase(ACaseName: string; ASkipped: boolean=false);
 Called by the test Run to roll the counters over to the next test Case
  + _ACaseName_: The name of the current case
  + _ASkipped_ : boolean, True to skip this test (default=false);
