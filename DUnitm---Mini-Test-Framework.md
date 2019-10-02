@@ -81,16 +81,20 @@ E       TestLexer       Delphi Lexer Tests in TestDelphiLexer.pas   Check Commen
 #### Running specific tests
 Individual Test Cases can be run using the corresponding IDs as command line parameters
 eg run "Check Comment returns false for empty string" (Id=7E0A1876736A3D32647B) 
+
 `TestLexer.exe 7E0A1876736A3D32647B`
 
 run, "EOL Comments Located as expected" and "Compiler Directive Located as expected"
+
 `TestLexer 48322C04711743331C63 76227A504E5A412C3306`
 
 Run all _Cases_ in _*set*_ "Delphi Lexer Tests in TestDelphiLexer.pas" (id=7C18101E58535B2F2650)
+
 `TestLexer.exe 7C18101E58535B2F2650`
 
 With project with _*multiple Sets*_, under the same _title_ you can also use the title Identifier
 Run all cases under the title "Unit Test Cases for Delphi Lexer Project" (id=7054541A4D1C22046709)
+
 `TestLexer.exe 7054541A4D1C22046709`
  
 
